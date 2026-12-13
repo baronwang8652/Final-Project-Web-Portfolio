@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,400..600,0..100,0..1&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Skip link: first focusable element on the page -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header_inner">
+      <!-- Clicking logo can go back to home page-->
+      <a class="header_logo" href="index.html">
+        <img src="assets/icons/logo.svg" alt="Plant Palette home" width="124" height="46">
+      </a>
+      <!-- Nav list-->
+      <nav class="nav" aria-label="Main">
+        <ul class="nav_list">
+          <li><a class="nav_link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav_link" href="menu.html">Menu</a></li>
+          <li><a class="nav_link">Our Story</a></li>
+          <li><a class="nav_link">Order Online</a></li>
+          <li><a class="nav_link" href="catering.html">Catering</a></li>
+        </ul>
+      </nav>
+      <!-- Reservations button -->
+      <a class="btn btn-forest">Reservations</a>
+      <!-- After clicking the hamburger icon , the hamburger overlay will open-->
+      <a class="menu-toggle" href="#nav-overlay" aria-label="Open menu">
+        <img src="assets/icons/menu.svg" alt="" width="28" height="28">
+      </a>
+    </div>
+  </header>
+
+  <!-- hamburger overlay (tablet / mobile): opened by the #nav-overlay link -->
+  <div class="nav-overlay" id="nav-overlay">
+    <div class="nav-overlay_header">
+      <a href="index.html"><img class="logo" src="assets/icons/logo.svg" alt="Plant Palette home" width="124" height="46"></a>
+      <a class="nav-overlay_close" href="#" aria-label="Close menu">
+        <img src="assets/icons/close.svg" alt="" width="28" height="28">
+      </a>
+    </div>
+
+    <!-- hamburger overlay body, includes navigation links -->
+    <div class="nav-overlay_body">
+      <nav aria-label="Main">
+        <ul class="nav-overlay_list">
+          <li><a class="nav-overlay_link" href="index.html" aria-current="page"><span>Home</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link" href="menu.html"><span>Menu</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link"><span>Our Story</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link"><span>Order Online</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link" href="catering.html"><span>Catering</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+        </ul>
+      </nav>
+      <!-- hamburger overlay reservation button -->
+      <div class="nav-overlay_cta">
+        <a class="btn btn-forest">Reservations</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero hero-forest hero-home" aria-labelledby="hero-title">
+      <div class="hero_text">
+        <h1 class="hero_title" id="hero-title">Eat well, <em>together.</em></h1>
+        <a class="btn btn-mustard">Reservations</a>
+      </div>
+      <div class="hero_media">
+        <img class="photo" src="assets/images/hero.jpg" alt="Sunlit dining room with wooden tables and a red timber roof" width="1440" height="1024">
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section section-cream" id="story" aria-labelledby="story-title">
+      <div class="split split-center">
+        <div class="story_photo">
+          <img class="photo photo-rounded" src="assets/images/farm-kitchen.jpg" alt="Restaurant interior filled with potted plants beside a large window" width="1440" height="1024">
+        </div>
+        <div class="story_text">
+          <h2 class="section-title section-title-forest" id="story-title">Our Story</h2>
+          <p class="lead">Plant Palette began with a simple belief: plant-based food can be both deeply enjoyable and truly nourishing. Every dish starts with a local farmer and ends on your plate, a celebration of food, people and the planet.</p>
+          <!-- Placeholder link -->
+          <a class="text-link">Read Our Story →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Events -->
+    <section class="section section-forest events" aria-labelledby="events-title">
+      <h2 class="section-title events_title" id="events-title">Special Events</h2>
+      <ul>
+        <li class="event-row">
+          <h3 class="event-row_name">Winter Harvest Supper Club</h3>
+          <p class="event-row_date">12 Dec</p>
+        </li>
+        <li class="event-row">
+          <h3 class="event-row_name">Plant-Based Comfort Classics Cooking Class</h3>
+          <p class="event-row_date">17 Jan</p>
+        </li>
+        <li class="event-row">
+          <h3 class="event-row_name">Meet the Farmers Brunch</h3>
+          <p class="event-row_date">07 Feb</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- Schema.org Restaurant (Microdata) -->
+  <footer class="footer" itemscope itemtype="https://schema.org/Restaurant">
+    <address class="footer_contact">
+      <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">123 Bank St</span>, <span itemprop="addressLocality">Ottawa</span></span>
+      <a href="tel:+16135550123"><span itemprop="telephone">(613) 555-0123</span></a>
+    </address>
+    <div class="social">
+      <a href="https://www.instagram.com/" aria-label="Plant Palette on Instagram" itemprop="sameAs">
+        <img src="assets/icons/instagram.svg" alt="" width="36" height="36"></a>
+      <a href="https://www.facebook.com/" aria-label="Plant Palette on Facebook" itemprop="sameAs">
+        <img src="assets/icons/facebook.svg" alt="" width="36" height="36"></a>
+      <a href="https://www.tiktok.com/" aria-label="Plant Palette on TikTok" itemprop="sameAs">
+        <img src="assets/icons/tiktok.svg" alt="" width="36" height="36"></a>
+    </div>
+  </footer>
+
+</body>
+</html>
