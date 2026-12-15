@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,400..600,0..100,0..1&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Skip link: first focusable element on the page -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header_inner">
+      <!-- Clicking logo can go back to home page-->
+      <a class="header_logo" href="index.html">
+        <img src="assets/icons/logo.svg" alt="Plant Palette home" width="124" height="46">
+      </a>
+      <!-- Nav list-->
+      <nav class="nav" aria-label="Main">
+        <ul class="nav_list">
+          <li><a class="nav_link" href="index.html">Home</a></li>
+          <li><a class="nav_link" href="menu.html">Menu</a></li>
+          <li><a class="nav_link">Our Story</a></li>
+          <li><a class="nav_link">Order Online</a></li>
+          <li><a class="nav_link" href="catering.html" aria-current="page">Catering</a></li>
+        </ul>
+      </nav>
+      <!-- Reservations button -->
+      <a class="btn btn-forest">Reservations</a>
+      <!-- After clicking the hamburger icon , the hamburger overlay will open-->
+      <a class="menu-toggle" href="#nav-overlay" aria-label="Open menu">
+        <img src="assets/icons/menu.svg" alt="" width="28" height="28">
+      </a>
+    </div>
+  </header>
+
+  <!-- hamburger overlay (tablet / mobile): opened by the #nav-overlay link -->
+  <div class="nav-overlay" id="nav-overlay">
+    <div class="nav-overlay_header">
+      <a href="index.html"><img class="logo" src="assets/icons/logo.svg" alt="Plant Palette home" width="124" height="46"></a>
+      <a class="nav-overlay_close" href="#" aria-label="Close menu">
+        <img src="assets/icons/close.svg" alt="" width="28" height="28">
+      </a>
+    </div>
+
+    <!-- hamburger overlay body, includes navigation links -->
+    <div class="nav-overlay_body">
+      <nav aria-label="Main">
+        <ul class="nav-overlay_list">
+          <li><a class="nav-overlay_link" href="index.html"><span>Home</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link" href="menu.html"><span>Menu</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link"><span>Our Story</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link"><span>Order Online</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+          <li><a class="nav-overlay_link" href="catering.html" aria-current="page"><span>Catering</span>
+            <img class="arrow-default" src="assets/icons/arrow-right.svg" alt="" width="32" height="32">
+            <img class="arrow-active" src="assets/icons/arrow-right-active.svg" alt="" width="32" height="32"></a></li>
+        </ul>
+      </nav>
+      <!-- hamburger overlay reservation button -->
+      <div class="nav-overlay_cta">
+        <a class="btn btn-forest">Reservations</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero hero-forest hero-catering" aria-labelledby="hero-title">
+      <div class="hero_text">
+        <h1 class="hero_title hero_title-tight" id="hero-title">Catering</h1>
+        <p class="lead">Seasonal plant-based menus for office lunches, showers, weddings and team dinners. We deliver across Ottawa or host you in one of our two private rooms.</p>
+      </div>
+      <div class="hero_media">
+        <img class="photo" src="assets/images/event.jpg" alt="Bright café counter under hanging plants" width="1440" height="1024">
+      </div>
+    </section>
+
+    <!-- Packages & Pricing -->
+    <section class="section section-cream packages" aria-labelledby="packages-title">
+      <h2 class="section-title section-title-forest" id="packages-title">Packages &amp; Pricing</h2>
+      <div>
+        <article class="package" itemscope itemtype="https://schema.org/Offer">
+          <h3 class="package_name" itemprop="name">Lunch Box</h3>
+          <ul class="package_includes" itemprop="description">
+            <li>Main, side and dessert per guest</li>
+            <li>Individually packed and labelled</li>
+            <li>Delivery within Ottawa</li>
+          </ul>
+          <p class="package_price"><strong itemprop="price">$22</strong><span>/ person</span></p>
+        </article>
+
+        <article class="package" itemscope itemtype="https://schema.org/Offer">
+          <h3 class="package_name" itemprop="name">Buffet Spread</h3>
+          <ul class="package_includes" itemprop="description">
+            <li>Three mains and four sides</li>
+            <li>Serving staff for three hours</li>
+            <li>Compostable plates and cutlery</li>
+          </ul>
+          <p class="package_price"><strong itemprop="price">$35</strong><span>/ person</span></p>
+        </article>
+
+        <article class="package" itemscope itemtype="https://schema.org/Offer">
+          <h3 class="package_name" itemprop="name">Seated Dinner</h3>
+          <ul class="package_includes" itemprop="description">
+            <li>Five-course seasonal tasting menu</li>
+            <li>Garden Room included</li>
+            <li>AV and room setup included</li>
+          </ul>
+          <p class="package_price"><strong itemprop="price">$45</strong><span>/ person</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Private Spaces -->
+    <section class="section section-sand spaces" aria-labelledby="spaces-title">
+      <h2 class="section-title section-title-forest" id="spaces-title">Private Spaces</h2>
+
+      <article class="room" itemscope itemtype="https://schema.org/MeetingRoom">
+        <div class="room_photo">
+          <img class="photo photo-rounded" src="assets/images/room-garden.jpg" alt="Garden Room set with rows of wooden tables and chairs" width="1440" height="1024">
+        </div>
+        <div class="room_text">
+          <h3 class="room_name" itemprop="name">Garden Room</h3>
+          <p class="lead" itemprop="description">A sunlit room facing our herb garden, set up for dinners, showers and team offsites.</p>
+          <dl class="specs">
+            <div>
+              <dt>Capacity</dt>
+              <dd>20–40 guests</dd>
+            </div>
+            <div>
+              <dt>AV Equipment</dt>
+              <dd>Screen, sound</dd>
+            </div>
+            <div>
+              <dt>Setup Styles</dt>
+              <dd>Seated, standing</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="room room-reverse" itemscope itemtype="https://schema.org/MeetingRoom">
+        <div class="room_text">
+          <h3 class="room_name" itemprop="name">Pantry Room</h3>
+          <p class="lead" itemprop="description">Our cosy back room beside the open kitchen, made for small celebrations and workshops.</p>
+          <dl class="specs">
+            <div>
+              <dt>Capacity</dt>
+              <dd>10–20 guests</dd>
+            </div>
+            <div>
+              <dt>AV Equipment</dt>
+              <dd>Screen, sound</dd>
+            </div>
+            <div>
+              <dt>Setup Styles</dt>
+              <dd>Seated, standing</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="room_photo">
+          <img class="photo photo-rounded" src="assets/images/room-pantry.jpg" alt="Pantry Room with small tables under a slanted skylight" width="1440" height="1024">
+        </div>
+      </article>
+    </section>
+
+    <!-- Event Inquiry Form -->
+    <section class="section section-terracotta inquiry" id="inquiry" aria-labelledby="inquiry-title">
+      <div class="split">
+        <h2 class="inquiry_title" id="inquiry-title">Event <br>Inquiry <br>Form</h2>
+        
+        <form class="form-card" action="#" method="post" aria-labelledby="inquiry-title">
+          <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" placeholder="name@email.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="(000) 000-0000" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="date">Event Date</label>
+              <input id="date" name="date" type="date">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us about your event"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-terracotta" type="submit">Submit Inquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- Schema.org Restaurant (Microdata) -->
+  <footer class="footer" itemscope itemtype="https://schema.org/Restaurant">
+    <address class="footer_contact">
+      <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">123 Bank St</span>, <span itemprop="addressLocality">Ottawa</span></span>
+      <a href="tel:+16135550123"><span itemprop="telephone">(613) 555-0123</span></a>
+    </address>
+    <div class="social">
+      <a href="https://www.instagram.com/" aria-label="Plant Palette on Instagram" itemprop="sameAs">
+        <img class="icon-default" src="assets/icons/instagram.svg" alt="" width="36" height="36">
+        <img class="icon-hover" src="assets/icons/instagram-hover.svg" alt="" width="36" height="36"></a>
+      <a href="https://www.facebook.com/" aria-label="Plant Palette on Facebook" itemprop="sameAs">
+        <img class="icon-default" src="assets/icons/facebook.svg" alt="" width="36" height="36">
+        <img class="icon-hover" src="assets/icons/facebook-hover.svg" alt="" width="36" height="36"></a>
+      <a href="https://www.tiktok.com/" aria-label="Plant Palette on TikTok" itemprop="sameAs">
+        <img class="icon-default" src="assets/icons/tiktok.svg" alt="" width="36" height="36">
+        <img class="icon-hover" src="assets/icons/tiktok-hover.svg" alt="" width="36" height="36"></a>
+    </div>
+  </footer>
+
+</body>
+</html>

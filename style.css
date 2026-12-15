@@ -1,0 +1,1123 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --color-cream: #f7f1e6;
+  --color-sand: #e6d9c3;
+  --color-forest: #2f5d46;
+  --color-leaf: #8dbf6a;
+  --color-mustard: #f2b544;
+  --color-terracotta: #b8431f;
+  --color-ink: #2b2622;
+  --color-white: #ffffff;
+
+  --line-ink: rgba(43, 38, 34, 0.2);       /* #2b262233 */
+  --line-ink-soft: rgba(43, 38, 34, 0.15); /* #2b262226 */
+  --line-ink-faint: rgba(43, 38, 34, 0.12);/* #2b26221f */
+  --line-cream: rgba(247, 241, 230, 0.25); /* #f7f1e640 */
+  --placeholder: #68635d;                  
+  --color-mustard-text: #f5c469;          
+  --focus-color: var(--color-terracotta);
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+
+  /* Layout — desktop values, overridden at breakpoints */
+  --gutter: 80px;
+  --section-y: 120px;
+  --header-h: 96px;
+  --radius-card: 16px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+
+  /* Font sizes */
+  --fs-display: 104px;
+  --fs-h2: 56px;
+  --fs-h3: 34px;
+  --fs-body: 17px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* I asked AI how to improve the experience when the page jumps to another position; it recommended scroll-behavior: smooth; */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* Headings use the Fraunces serif font */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* hidden on screen, but still read by screen readers.*/
+/* Visually hidden text: hidden on screen, still read by screen readers.
+   Based on the Bootstrap 6.0 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Show the focus ring only during keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+/* Dark sections need a light focus ring so keyboard focus stays visible */
+.hero-forest,
+.section-forest,
+.section-terracotta,
+.footer {
+  --focus-color: var(--color-cream);
+}
+
+/* The white form card sits inside the terracotta section: switch back */
+.form-card {
+  --focus-color: var(--color-terracotta);
+}
+
+/* main receives focus from the skip link; no ring needed on the whole region */
+main:focus {
+  outline: none;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap; /* Prevent the text from wrapping, which would distort the button shape */
+  cursor: pointer; /* Turn the cursor into a pointing hand */
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.08); /* Brighten on hover */
+  transform: translateY(-1px);
+}
+
+.btn-forest      { background: var(--color-forest);     color: var(--color-cream); }
+.btn-mustard     { background: var(--color-mustard);    color: var(--color-ink); }
+.btn-cream       { background: var(--color-cream);      color: var(--color-terracotta); }
+.btn-terracotta  { background: var(--color-terracotta); color: var(--color-cream); }
+
+/* ---------- Header ---------- */
+.header {
+  background: var(--color-cream);
+}
+
+.header_inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+}
+
+.header_logo {
+  flex-shrink: 0;
+  margin-right: auto;
+}
+
+.header_logo img {
+  width: 123.75px;
+  height: 46px;
+}
+
+.nav_list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav_link {
+  display: block;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.04px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap; /* Longer labels: keep each item on one line when space gets narrow */
+}
+
+.nav_link:hover {
+  border-bottom-color: var(--line-ink);
+}
+
+.nav_link[aria-current="page"] {
+  font-weight: 600;
+  border-bottom-color: var(--color-terracotta);
+}
+
+.header .btn {
+  padding: 14px 24px;
+  letter-spacing: 0.78px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle img {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- Nav overlay (tablet / mobile) ---------- */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  background: var(--color-cream);
+  overflow-y: auto;
+}
+
+/* Use :target to toggle the hamburger menu without JavaScript */
+.nav-overlay:target {
+  display: flex;
+}
+
+.nav-overlay_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  flex-shrink: 0;
+}
+
+.nav-overlay_header img.logo {
+  width: 123.75px;
+  height: 46px;
+}
+
+.nav-overlay_close {
+  display: block;
+}
+
+.nav-overlay_close img {
+  width: 28px;
+  height: 28px;
+}
+
+.nav-overlay_body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 56px var(--gutter) 48px;
+}
+
+.nav-overlay_link {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-ink-faint);
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: -0.96px;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.nav-overlay_link > span {
+  flex: 1;
+}
+
+.nav-overlay_link img {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-overlay_link .arrow-active {
+  display: none;
+}
+
+.nav-overlay_link[aria-current="page"] {
+  font-style: italic;
+  color: var(--color-terracotta);
+}
+
+.nav-overlay_link[aria-current="page"] .arrow-default {
+  display: none;
+}
+
+.nav-overlay_link[aria-current="page"] .arrow-active {
+  display: block;
+}
+
+.nav-overlay_cta {
+  padding: 0 10px;
+}
+
+.nav-overlay_cta .btn {
+  width: 100%;
+  padding: 22px 32px;
+  font-size: 16px;
+  letter-spacing: 1.28px;
+}
+
+/* ---------- Generic section ---------- */
+.section {
+  padding: var(--section-y) var(--gutter);
+}
+
+.section-cream      { background: var(--color-cream); }
+.section-sand       { background: var(--color-sand); }
+.section-forest     { background: var(--color-forest);     color: var(--color-cream); }
+.section-mustard    { background: var(--color-mustard); }
+.section-terracotta { background: var(--color-terracotta); color: var(--color-cream); }
+
+.section-title {
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+}
+
+.section-title-forest { color: var(--color-forest); }
+
+.lead {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.split {
+  display: flex;
+  gap: 80px;
+}
+
+.split > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.split-center { align-items: center; }
+.split-start  { align-items: flex-start; }
+
+/* Text columns: heading, paragraph, link stacked vertically */
+.story_text,
+.specials_intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nutrition_text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Fill the box without distortion; crop the extra */
+}
+
+.photo-rounded {
+  border-radius: var(--radius-card);
+}
+
+/* ---------- Hero (two halves) ---------- */
+.hero {
+  display: flex;
+  min-height: 760px;
+}
+
+.hero_text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  padding: var(--gutter);
+}
+
+.hero_media {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+}
+
+.hero_media img {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-forest .hero_text {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.hero_title {
+  font-size: var(--fs-display);
+  line-height: 1;
+}
+
+.hero_title-tight {
+  line-height: 0.95;
+}
+
+.hero_title em {
+  display: block;
+  font-style: italic;
+  color: var(--color-mustard);
+}
+
+.hero-home .hero_title {
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Home - Our Story ---------- */
+.story_photo {
+  height: 640px;
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Home - Special Events ---------- */
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.events_title {
+  color: var(--color-cream);
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line-cream);
+}
+
+.event-row_name {
+  flex: 1;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.event-row_date {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-mustard-text);
+  white-space: nowrap; /* Keep the day and month on the same line */
+}
+
+/* ---------- Menu - Hero ---------- */
+.hero-menu {
+  min-height: 0;
+}
+
+.hero-menu .hero_text {
+  background: var(--color-leaf);
+}
+
+.hero-menu .hero_title {
+  color: var(--color-ink);
+}
+
+.hero-menu .hero_list {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: var(--gutter);
+  background: var(--color-cream);
+}
+
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 10px 18px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.chip-active {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+/* ---------- Menu item ---------- */
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line-ink);
+}
+
+.menu-item_body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item_name {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.menu-item_desc {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.menu-item_price {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-terracotta);
+  white-space: nowrap; /* Keep the price from breaking onto two lines */
+}
+
+.menu-item_price-forest {
+  color: var(--color-forest);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sand);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- Menu - Nutrition ---------- */
+.nutrition .split {
+  align-items: center;
+}
+
+.nutrition .split > .btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- Catering - Packages ---------- */
+.packages {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.package {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line-ink-soft);
+}
+
+.package_name {
+  flex: 0 0 300px;
+  font-size: 30px;
+}
+
+.package_includes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.package_includes li::before {
+  content: "✓";
+  margin-right: 0.6em;
+}
+
+.package_price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap; /* Keep the price and "/ person" on the same line */
+}
+
+.package_price strong {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--color-terracotta);
+}
+
+.package_price span {
+  font-size: 13px;
+}
+
+/* ---------- Catering - Private Spaces ---------- */
+.spaces {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.room {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.room > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.room_photo {
+  height: 480px;
+}
+
+.room_text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.room_name {
+  font-size: var(--fs-h3);
+  color: var(--color-forest);
+}
+
+.specs {
+  margin: 0;
+  font-size: 14px;
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-ink);
+}
+
+.specs dt {
+  font-weight: 400;
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ---------- Catering - Inquiry form ---------- */
+.inquiry .split {
+  align-items: flex-start;
+}
+
+.inquiry_title {
+  flex: 0 0 360px;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+}
+
+.field {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-input);
+  background: var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-ink);
+}
+
+.field textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--placeholder);
+}
+
+/* Clear 2px focus ring on fields (border + shadow) */
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 2px var(--color-terracotta);
+}
+
+.form-note {
+  font-size: 13px;
+}
+
+.required {
+  color: var(--color-terracotta);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px var(--gutter);
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.footer_contact {
+  display: flex;
+  gap: 32px;
+  font-size: 15px;
+  font-style: normal;
+}
+
+.footer_contact a {
+  text-decoration: none;
+}
+
+.footer_contact a:hover {
+  text-decoration: underline;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social a {
+  display: block;
+}
+
+/* Swap to the mustard (#F2B544) icon on hover and keyboard focus */
+.social .icon-hover {
+  display: none;
+}
+
+.social a:hover .icon-default,
+.social a:focus-visible .icon-default {
+  display: none;
+}
+
+.social a:hover .icon-hover,
+.social a:focus-visible .icon-hover {
+  display: block;
+}
+
+.social img {
+  width: 36px;
+  height: 36px;
+}
+
+/* =========================================================
+   Tablet — Figma frame 1024px
+   ========================================================= */
+@media (max-width: 1199px) {
+  :root {
+    --gutter: 48px;
+    --section-y: 96px;
+    --header-h: 80px;
+    --fs-display: 84px;
+    --fs-h2: 48px;
+  }
+
+  .header_inner {
+    gap: 24px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .header .btn {
+    padding: 12px 20px;
+    font-size: 12px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero {
+    min-height: 640px;
+  }
+
+  .hero-home .hero_text,
+  .hero-catering .hero_text {
+    flex: 0 0 56%; 
+  }
+
+  .hero-menu {
+    min-height: 0;
+  }
+
+  .hero-menu .hero_list {
+    padding: var(--gutter);
+  }
+
+  .hero-home .hero_title {
+    font-size: 80px;
+  }
+
+  .hero-catering .hero_title {
+    line-height: 1;
+  }
+
+  .split,
+  .room {
+    gap: 48px;
+  }
+
+  .story_photo {
+    height: 460px;
+  }
+
+  .room_photo {
+    height: 380px;
+  }
+
+  .package_name {
+    flex-basis: 220px;
+  }
+
+  .inquiry .split {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .inquiry .split > * {
+    flex: none;
+    width: 100%;
+  }
+
+  .inquiry_title {
+    font-size: 64px;
+  }
+}
+
+/* =========================================================
+   Mobile — Figma frame 402px
+   ========================================================= */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --section-y: 64px;
+    --header-h: 68px;
+    --fs-display: 60px;
+    --fs-h2: 38px;
+    --fs-h3: 28px;
+    --fs-body: 16px;
+  }
+
+  .header .btn {
+    display: none;
+  }
+
+  .header_logo img,
+  .nav-overlay_header img.logo {
+    width: 107.6px;
+    height: 40px;
+  }
+
+  .nav-overlay_body {
+    padding: 36px 24px 40px;
+  }
+
+  .nav-overlay_link {
+    padding: 12px 0;
+    font-size: 38px;
+    letter-spacing: -0.76px;
+  }
+
+  .nav-overlay_link img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-overlay_cta {
+    padding: 0;
+  }
+
+  .nav-overlay_cta .btn {
+    padding: 18px 32px;
+    font-size: 14px;
+  }
+
+  /* Hero stacks: text block, then 300px photo */
+  .hero,
+  .hero-menu {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hero-home .hero_text,
+  .hero-catering .hero_text,
+  .hero_text {
+    flex: none;
+    gap: 24px;
+    padding: 56px var(--gutter);
+  }
+
+  .hero-home .hero_title {
+    font-size: 60px;
+    letter-spacing: -2.4px;
+  }
+
+  .hero_media {
+    flex: none;
+    height: 300px;
+  }
+
+  .hero-menu .hero_list {
+    padding: 40px var(--gutter) 56px;
+  }
+
+  .split,
+  .room {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .split > *,
+  .room > * {
+    flex: none;
+    width: 100%;
+  }
+
+  /* Pantry room: photo first on mobile, same as Garden room */
+  .room-reverse {
+    flex-direction: column-reverse;
+  }
+
+  .story_photo,
+  .room_photo {
+    height: 300px;
+  }
+
+  .room_photo {
+    height: 240px;
+  }
+
+  .events {
+    gap: 28px;
+  }
+
+  .event-row_name {
+    font-size: 20px;
+  }
+
+  .event-row_date {
+    font-size: 14px;
+  }
+
+  .nutrition .split {
+    align-items: flex-start;
+  }
+
+  .packages,
+  .spaces {
+    gap: 32px;
+  }
+
+  .package {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .package_name {
+    flex: none;
+  }
+
+  .inquiry_title {
+    font-size: 44px;
+  }
+
+  .form-card {
+    padding: 24px;
+  }
+
+  .field-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px var(--gutter);
+  }
+
+  .footer_contact {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
