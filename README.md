@@ -32,11 +32,11 @@ I really enjoyed this assignment because I got to turn pages I designed myself i
 
 ### Images
 
-- `hero.jpg`: photo by Matheus Bertelli, Pexels 13871340
-- `farm-kitchen.jpg`: photo by Alex Urezkov, Pexels 16251534
-- `event.jpg`: photo by Elina Sazonova, Pexels 1841584
-- `room-garden.jpg`: photo by Fatih Erden, Pexels 10398557
-- `room-pantry.jpg`: photo by Little forest 작은 숲, Pexels 31249672
+- `hero.jpg`: photo by Matheus Bertelli, [Pexels 13871340](https://www.pexels.com/photo/sunlit-hall-with-windows-13871340/)
+- `farm-kitchen.jpg`: photo by Alex Urezkov, [Pexels 16251534](https://www.pexels.com/photo/interior-design-of-restaurant-16251534/)
+- `event.jpg`: photo by Elina Sazonova, [Pexels 1841584](https://www.pexels.com/photo/kitchen-surrounded-with-green-house-plants-1841584/)
+- `room-garden.jpg`: photo by Fatih Erden, [Pexels 10398557](https://www.pexels.com/photo/tables-and-chairs-in-an-empty-restaurant-10398557/)
+- `room-pantry.jpg`: photo by Little forest 작은 숲, Pexels [31249672](https://www.pexels.com/photo/modern-sunlit-indoor-dining-area-31249672/)
 
 All photos are free to use under the Pexels License. I cropped them to fit the layout.
 
