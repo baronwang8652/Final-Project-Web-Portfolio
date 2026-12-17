@@ -537,6 +537,7 @@ main:focus {
 }
 
 .chip {
+  cursor: pointer;
   padding: 10px 18px;
   border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-pill);
@@ -547,6 +548,11 @@ main:focus {
 }
 
 .chip-active {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.chip:hover {
   background: var(--color-ink);
   color: var(--color-cream);
 }
